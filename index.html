@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蓝海项目赚钱 - 日结佣金 随时提现</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+        body { background: #f8f1e5; background-image: radial-gradient(circle at 10% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 20%), radial-gradient(circle at 90% 50%, rgba(255, 69, 0, 0.1) 0%, transparent 30%); min-height: 100vh; padding-bottom: 80px; position: relative; }
+        @keyframes floatCoin { 0% { transform: translateY(-100%) rotate(0deg); opacity: 0; } 10% { opacity: 0.8; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+        .coin-animation { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .coin-animation i { position: absolute; color: rgba(255, 215, 0, 0.3); font-size: 20px; animation: floatCoin 8s linear infinite; }
+        .container { max-width: 600px; margin: 0 auto; padding: 15px; position: relative; z-index: 10; }
+        .header { background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%); border-radius: 30px; padding: 30px 20px; margin-bottom: 20px; box-shadow: 0 15px 25px rgba(255, 140, 0, 0.3); position: relative; overflow: hidden; }
+        .header::before { content: "￥"; position: absolute; top: -20px; right: -20px; font-size: 150px; color: rgba(255, 255, 255, 0.1); font-weight: bold; transform: rotate(15deg); }
+        .header::after { content: "¥"; position: absolute; bottom: -40px; left: -20px; font-size: 180px; color: rgba(255, 255, 255, 0.1); font-weight: bold; transform: rotate(-10deg); }
+        .today-earnings { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 60px; padding: 10px 20px; display: inline-block; color: white; font-weight: bold; margin-bottom: 15px; border: 1px solid rgba(255, 255, 255, 0.5); }
+        .header h1 { font-size: 36px; color: white; text-shadow: 2px 2px 0 rgba(0,0,0,0.1); margin-bottom: 10px; font-weight: 800; }
+        .header h1 span { background: white; color: #ff8c00; padding: 5px 15px; border-radius: 40px; font-size: 24px; margin-left: 10px; }
+        .header p { color: white; font-size: 16px; opacity: 0.9; margin-bottom: 20px; }
+        .earning-stats { display: flex; gap: 15px; margin-top: 20px; }
+        .stat-item { background: white; border-radius: 20px; padding: 15px; flex: 1; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .stat-item .label { color: #666; font-size: 12px; margin-bottom: 5px; }
+        .stat-item .value { color: #ff8c00; font-size: 24px; font-weight: bold; }
+        .stat-item .value small { font-size: 14px; color: #999; }
+        .main-content { background: white; border-radius: 30px; padding: 25px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        .section-title { font-size: 22px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; color: #333; }
+        .section-title i { background: linear-gradient(135deg, #ffd700, #ff8c00); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 12px; }
+        .blue-sea-section { background: linear-gradient(145deg, #1a2a6c, #b21f1f, #fdbb2d); border-radius: 25px; padding: 20px; margin-bottom: 25px; color: white; position: relative; overflow: hidden; box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+        .blue-sea-section::before { content: "蓝海项目"; position: absolute; top: -20px; right: -20px; font-size: 60px; font-weight: 800; color: rgba(255, 255, 255, 0.1); transform: rotate(15deg); white-space: nowrap; }
+        .blue-sea-title { font-size: 28px; font-weight: 800; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 10px; }
+        .blue-sea-title i { font-size: 32px; color: #fdbb2d; }
+        .blue-sea-desc { font-size: 16px; opacity: 0.9; margin-bottom: 20px; line-height: 1.6; }
+        .blue-sea-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px; }
+        .blue-sea-item { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(5px); border-radius: 18px; padding: 15px 12px; border: 1px solid rgba(255, 255, 255, 0.3); transition: transform 0.3s; }
+        .blue-sea-item:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.25); }
+        .blue-sea-item-header { display: flex; align-items: center; margin-bottom: 12px; }
+        .blue-sea-icon { width: 40px; height: 40px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 10px; }
+        .blue-sea-icon i { font-size: 20px; color: #1a2a6c; }
+        .blue-sea-item-title { font-weight: 700; font-size: 16px; }
+        .blue-sea-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+        .blue-sea-tag { background: rgba(253, 187, 45, 0.3); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .blue-sea-price { font-size: 22px; font-weight: 800; color: #fdbb2d; margin-top: 8px; display: flex; align-items: baseline; }
+        .blue-sea-price small { font-size: 14px; color: rgba(255, 255, 255, 0.7); margin-left: 5px; font-weight: normal; }
+        .blue-sea-badge { background: #fdbb2d; color: #1a2a6c; padding: 5px 12px; border-radius: 30px; font-size: 12px; font-weight: 700; display: inline-block; margin-top: 10px; }
+        .data-result { font-size: 13px; background: rgba(0,0,0,0.3); padding: 4px 8px; border-radius: 8px; display: inline-block; margin-top: 8px; }
+        .tasks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px; }
+        .task-item { background: linear-gradient(145deg, #fafafa, #f0f0f0); border-radius: 20px; padding: 20px 12px; text-align: center; border: 1px solid #eee; transition: transform 0.3s, box-shadow 0.3s; position: relative; overflow: hidden; }
+        .task-item::before { content: "¥"; position: absolute; top: 5px; right: 10px; font-size: 40px; color: rgba(255, 140, 0, 0.1); font-weight: bold; }
+        .task-item:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(255, 140, 0, 0.15); }
+        .task-icon { width: 60px; height: 60px; background: linear-gradient(135deg, #ffd700, #ff8c00); border-radius: 18px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+        .task-icon i { font-size: 28px; color: white; }
+        .task-item h3 { font-size: 18px; margin-bottom: 8px; color: #333; font-weight: 700; }
+        .task-price { color: #ff8c00; font-size: 22px; font-weight: 800; margin: 8px 0; }
+        .task-price small { font-size: 14px; color: #999; font-weight: normal; }
+        .task-desc { font-size: 13px; color: #666; margin-bottom: 15px; }
+        .task-badge { background: #ffd700; color: #333; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; }
+        .withdraw-records { background: linear-gradient(145deg, #f8f9fa, #e9ecef); border-radius: 20px; padding: 20px; margin-bottom: 25px; border: 1px solid #dee2e6; }
+        .records-title { display: flex; align-items: center; margin-bottom: 15px; color: #495057; }
+        .records-title i { color: #28a745; margin-right: 10px; font-size: 20px; }
+        .records-scroll { max-height: 150px; overflow-y: hidden; position: relative; }
+        .records-list { animation: scrollRecords 20s linear infinite; }
+        .record-item { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px dashed #dee2e6; }
+        .record-item:last-child { border-bottom: none; }
+        .record-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, #6c5ce7, #a463f5); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin-right: 15px; }
+        .record-info { flex: 1; }
+        .record-name { font-weight: 600; color: #333; margin-bottom: 3px; }
+        .record-time { font-size: 12px; color: #999; }
+        .record-amount { font-weight: 800; color: #28a745; font-size: 18px; }
+        @keyframes scrollRecords { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+        .invite-section { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 25px; padding: 25px; margin-bottom: 25px; color: white; position: relative; overflow: hidden; }
+        .invite-section::before { content: "邀请好友"; position: absolute; bottom: -10px; right: -10px; font-size: 80px; font-weight: 800; color: rgba(255, 255, 255, 0.1); transform: rotate(-10deg); }
+        .invite-title { font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+        .invite-desc { font-size: 16px; opacity: 0.9; margin-bottom: 20px; }
+        .invite-stats { display: flex; gap: 15px; margin-bottom: 20px; }
+        .invite-stat-item { background: rgba(255, 255, 255, 0.2); border-radius: 15px; padding: 12px; flex: 1; text-align: center; backdrop-filter: blur(5px); }
+        .invite-stat-value { font-size: 22px; font-weight: 800; }
+        .invite-stat-label { font-size: 12px; opacity: 0.8; }
+        .invite-btn { background: white; color: #f5576c; padding: 15px; border-radius: 15px; text-align: center; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; width: 100%; cursor: pointer; transition: transform 0.2s; }
+        .invite-btn:hover { transform: scale(1.02); }
+        .steps { margin-bottom: 25px; }
+        .step-item { display: flex; align-items: center; margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 20px; border: 1px solid #e9ecef; transition: transform 0.2s; }
+        .step-item:hover { transform: translateX(5px); border-color: #ff8c00; }
+        .step-number { width: 50px; height: 50px; background: linear-gradient(135deg, #ffd700, #ff8c00); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 24px; flex-shrink: 0; margin-right: 15px; }
+        .step-content { flex: 1; }
+        .step-content h3 { font-size: 18px; font-weight: 700; color: #333; margin-bottom: 5px; }
+        .step-content p { font-size: 14px; color: #666; }
+        .step-reward { background: #ffd700; padding: 8px 15px; border-radius: 30px; font-weight: 800; color: #333; font-size: 16px; white-space: nowrap; margin-left: 10px; }
+        .qr-section { background: linear-gradient(145deg, #f8f9fa, #ffffff); border-radius: 25px; padding: 25px 20px; text-align: center; margin-bottom: 20px; border: 2px dashed #ff8c00; position: relative; }
+        .qr-section h3 { font-size: 22px; color: #333; margin-bottom: 10px; font-weight: 800; }
+        .qr-section h3 span { color: #ff8c00; background: #fff3e0; padding: 5px 15px; border-radius: 30px; font-size: 18px; }
+        .qr-container { display: inline-block; padding: 15px; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(255, 140, 0, 0.2); margin: 15px 0; position: relative; cursor: pointer; }
+        .qr-code { width: 200px; height: 200px; background: linear-gradient(45deg, #f5f5f5 25%, #e8e8e8 25%, #e8e8e8 50%, #f5f5f5 50%, #f5f5f5 75%, #e8e8e8 75%, #e8e8e8 100%); background-size: 20px 20px; display: flex; align-items: center; justify-content: center; border-radius: 15px; margin: 0 auto; }
+        .qr-code i { font-size: 100px; color: #ff8c00; background: white; padding: 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .qr-note { font-size: 15px; color: #666; margin: 15px 0; line-height: 1.6; }
+        .highlight { color: #ff8c00; font-weight: 800; background: #fff3e0; padding: 2px 8px; border-radius: 20px; }
+        .btn { display: block; width: 100%; padding: 18px; background: linear-gradient(135deg, #ffd700, #ff8c00); color: white; text-align: center; border-radius: 20px; font-size: 20px; font-weight: 800; text-decoration: none; border: none; box-shadow: 0 10px 20px rgba(255, 140, 0, 0.3); transition: all 0.3s; margin-top: 15px; position: relative; overflow: hidden; cursor: pointer; }
+        .btn::before { content: "¥¥¥"; position: absolute; top: 50%; left: -50%; transform: translateY(-50%); font-size: 30px; color: rgba(255, 255, 255, 0.2); white-space: nowrap; animation: slideMoney 3s linear infinite; }
+        @keyframes slideMoney { 0% { left: -50%; } 100% { left: 100%; } }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255, 140, 0, 0.4); }
+        .warning { background: linear-gradient(145deg, #fff3cd, #ffecb3); border: 1px solid #ffc107; color: #856404; padding: 15px; border-radius: 15px; font-size: 14px; margin-top: 20px; line-height: 1.6; display: flex; align-items: center; gap: 10px; }
+        .warning i { font-size: 24px; color: #ffc107; }
+        .footer { text-align: center; color: #999; font-size: 13px; padding: 20px 15px 0; line-height: 1.6; }
+        .floating-redpacket { position: fixed; bottom: 100px; right: 20px; background: linear-gradient(135deg, #ff4d4d, #ff1a1a); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 30px; box-shadow: 0 5px 20px rgba(255, 0, 0, 0.4); cursor: pointer; animation: bounce 1s infinite; z-index: 100; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .fixed-bottom-btn { position: fixed; bottom: 0; left: 0; width: 100%; background: linear-gradient(135deg, #1a2a6c, #b21f1f); padding: 12px 20px; display: flex; align-items: center; justify-content: center; gap: 15px; box-shadow: 0 -5px 20px rgba(0,0,0,0.2); z-index: 1000; border-top: 2px solid #fdbb2d; }
+        .contact-btn { background: #fdbb2d; color: #1a2a6c; border: none; padding: 12px 30px; border-radius: 50px; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: 0 5px 15px rgba(253, 187, 45, 0.4); transition: all 0.3s; flex: 1; justify-content: center; max-width: 300px; }
+        .contact-btn i { font-size: 20px; }
+        .contact-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(253, 187, 45, 0.6); }
+        .contact-btn:active { transform: translateY(0); }
+        .contact-stats { color: white; font-size: 14px; display: flex; align-items: center; gap: 5px; }
+        .contact-stats i { color: #fdbb2d; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 2000; opacity: 0; transition: opacity 0.3s; }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        .modal-content { background: white; border-radius: 30px; padding: 30px 25px; max-width: 350px; width: 90%; position: relative; animation: slideUp 0.3s ease; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 2px solid #fdbb2d; }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-close { position: absolute; top: 15px; right: 15px; width: 35px; height: 35px; background: #f0f0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; color: #666; transition: all 0.3s; border: none; }
+        .modal-close:hover { background: #ff4d4d; color: white; transform: rotate(90deg); }
+        .modal-title { font-size: 24px; font-weight: 800; color: #1a2a6c; margin-bottom: 10px; text-align: center; }
+        .modal-subtitle { text-align: center; color: #666; margin-bottom: 25px; font-size: 14px; }
+        .modal-qr { background: #f8f9fa; border-radius: 20px; padding: 20px; margin-bottom: 20px; text-align: center; border: 2px dashed #fdbb2d; }
+        .modal-qr-code { width: 180px; height: 180px; background: white; border-radius: 15px; margin: 0 auto 15px; overflow: hidden; }
+        .wechat-number { background: #f0f2f5; border-radius: 15px; padding: 15px; display: flex; align-items: center; justify-content: space-between; margin: 15px 0; border: 1px solid #e0e0e0; }
+        .wechat-number-text { font-size: 20px; font-weight: 800; color: #1a2a6c; letter-spacing: 1px; }
+        .copy-btn { background: linear-gradient(135deg, #1a2a6c, #b21f1f); color: white; border: none; padding: 8px 20px; border-radius: 30px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 5px; }
+        .copy-btn:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(178, 31, 31, 0.3); }
+        .modal-note { font-size: 13px; color: #999; text-align: center; margin-top: 15px; line-height: 1.5; }
+        .modal-note i { color: #fdbb2d; }
+        .modal-bonus { background: #fff3e0; border-radius: 12px; padding: 12px; margin-top: 15px; text-align: center; color: #ff8c00; font-weight: 600; border: 1px solid #ffd700; }
+        @media (max-width: 480px) { .header h1 { font-size: 28px; } .tasks-grid { grid-template-columns: 1fr; } .earning-stats { flex-direction: column; gap: 10px; } .invite-stats { flex-direction: column; } .step-item { flex-wrap: wrap; } .step-reward { margin-left: 0; margin-top: 10px; width: 100%; text-align: center; } .blue-sea-grid { grid-template-columns: 1fr; } .fixed-bottom-btn { padding: 10px; gap: 10px; } .contact-btn { padding: 10px 20px; font-size: 16px; } .contact-stats { font-size: 12px; } }
+    </style>
+</head>
+<body>
+    <div class="coin-animation" id="coinAnimation"></div>
+    
+    <div class="floating-redpacket" onclick="claimBonus()">
+        <i class="fas fa-gift"></i>
+    </div>
+    
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-title">联系客服</div>
+            <div class="modal-subtitle">长按保存二维码 或 复制微信号</div>
+            <div class="modal-qr">
+                <div class="modal-qr-code">
+                    <img src="/jpg1" alt="客服微信二维码" style="width:100%; height:100%;">
+                </div>
+            </div>
+            <div class="wechat-number">
+                <span class="wechat-number-text" id="wechatNumber">smok005</span>
+                <button class="copy-btn" onclick="copyWechat()">
+                    <i class="fas fa-copy"></i> 复制
+                </button>
+            </div>
+            <div class="modal-bonus">
+                <i class="fas fa-gift"></i> 添加客服送 5 元新人红包
+            </div>
+            <div class="modal-note">
+                <i class="fas fa-info-circle"></i> 添加时请备注"蓝海项目"，通过更快<br>客服在线时间：9:00-24:00
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="today-earnings">
+                <i class="fas fa-chart-line"></i> 今日已赚 ¥12,458
+            </div>
+            <h1>蓝海项目 <span>日结</span></h1>
+            <p>流量稳、转化高、热度持续飙升！每天动动手指，月入过万不是梦</p>
+            <div class="earning-stats">
+                <div class="stat-item">
+                    <div class="label">今日收益</div>
+                    <div class="value">¥1386 <small>+23</small></div>
+                </div>
+                <div class="stat-item">
+                    <div class="label">累计收益</div>
+                    <div class="value">¥192,158</div>
+                </div>
+                <div class="stat-item">
+                    <div class="label">提现人数</div>
+                    <div class="value">8,291</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="blue-sea-section">
+                <div class="blue-sea-title">
+                    <i class="fas fa-ship"></i> 蓝海项目·高收益
+                </div>
+                <div class="blue-sea-desc">
+                    流量稳、转化高、热度持续飙升！数据结果 T+1/T+4出，预算充足，主推！
+                </div>
+                <div class="blue-sea-grid">
+                    <div class="blue-sea-item">
+                        <div class="blue-sea-item-header">
+                            <div class="blue-sea-icon"><i class="fas fa-search"></i></div>
+                            <div class="blue-sea-item-title">千问/悟空搜索</div>
+                        </div>
+                        <div class="data-result"><i class="fas fa-clock"></i> 结果 T+1 出</div>
+                        <div class="blue-sea-tags">
+                            <span class="blue-sea-tag">流量稳</span>
+                            <span class="blue-sea-tag">转化高</span>
+                            <span class="blue-sea-tag">热度飙升</span>
+                        </div>
+                        <div class="blue-sea-price">¥12 <small>起</small></div>
+                    </div>
+                    <div class="blue-sea-item">
+                        <div class="blue-sea-item-header">
+                            <div class="blue-sea-icon"><i class="fas fa-rocket"></i></div>
+                            <div class="blue-sea-item-title">夸克搜索 - 口令版</div>
+                        </div>
+                        <div class="data-result"><i class="fas fa-clock"></i> 结果 T+4 出</div>
+                        <div class="blue-sea-tags">
+                            <span class="blue-sea-tag">预算充足</span>
+                            <span class="blue-sea-tag">主推</span>
+                        </div>
+                        <div class="blue-sea-price">¥10 <small>起</small></div>
+                    </div>
+                    <div class="blue-sea-item">
+                        <div class="blue-sea-item-header">
+                            <div class="blue-sea-icon"><i class="fab fa-kickstarter"></i></div>
+                            <div class="blue-sea-item-title">快手极速版</div>
+                        </div>
+                        <div class="data-result"><i class="fas fa-clock"></i> 结果 T+4 出</div>
+                        <div class="blue-sea-tags">
+                            <span class="blue-sea-tag">搜索</span>
+                        </div>
+                        <div class="blue-sea-price">¥15-20 <small>起</small></div>
+                    </div>
+                    <div class="blue-sea-item">
+                        <div class="blue-sea-item-header">
+                            <div class="blue-sea-icon"><i class="fas fa-cloud"></i></div>
+                            <div class="blue-sea-item-title">夸克网盘</div>
+                        </div>
+                        <div class="data-result"><i class="fas fa-clock"></i> 加白秒审</div>
+                        <div class="blue-sea-tags">
+                            <span class="blue-sea-tag">预算充足</span>
+                            <span class="blue-sea-tag">主推</span>
+                        </div>
+                        <div class="blue-sea-price">¥7 <small>起</small></div>
+                    </div>
+                    <div class="blue-sea-item">
+                        <div class="blue-sea-item-header">
+                            <div class="blue-sea-icon"><i class="fas fa-cloud"></i></div>
+                            <div class="blue-sea-item-title">百度网盘</div>
+                        </div>
+                        <div class="data-result"><i class="fas fa-clock"></i> 网盘</div>
+                        <div class="blue-sea-tags">
+                            <span class="blue-sea-tag">客服</span>
+                        </div>
+                        <div class="blue-sea-price">¥7.5 <small>起</small></div>
+                    </div>
+                </div>
+                <div class="blue-sea-badge">
+                    <i class="fas fa-bolt"></i> 限额招募中，仅剩 23 个名额
+                </div>
+            </div>
+            
+            <div class="section-title">
+                <i class="fas fa-tasks"></i> <span>今日赚钱任务</span>
+            </div>
+            <div class="tasks-grid">
+                <div class="task-item">
+                    <div class="task-icon"><i class="fas fa-thumbs-up"></i></div>
+                    <h3>点赞关注</h3>
+                    <div class="task-price">¥2.5 <small>/单</small></div>
+                    <p class="task-desc">给指定视频点赞关注</p>
+                    <span class="task-badge">剩余 23 单</span>
+                </div>
+                <div class="task-item">
+                    <div class="task-icon"><i class="fas fa-share-alt"></i></div>
+                    <h3>转发分享</h3>
+                    <div class="task-price">¥5.8 <small>/单</small></div>
+                    <p class="task-desc">分享文章到朋友圈</p>
+                    <span class="task-badge">剩余 15 单</span>
+                </div>
+                <div class="task-item">
+                    <div class="task-icon"><i class="fas fa-download"></i></div>
+                    <h3>下载体验</h3>
+                    <div class="task-price">¥8.0 <small>/单</small></div>
+                    <p class="task-desc">下载 APP 体验 3 分钟</p>
+                    <span class="task-badge">剩余 8 单</span>
+                </div>
+                <div class="task-item">
+                    <div class="task-icon"><i class="fas fa-pen"></i></div>
+                    <h3>填写问卷</h3>
+                    <div class="task-price">¥3.2 <small>/单</small></div>
+                    <p class="task-desc">完成简单问卷调查</p>
+                    <span class="task-badge">剩余 45 单</span>
+                </div>
+            </div>
+            
+            <div class="withdraw-records">
+                <div class="records-title">
+                    <i class="fas fa-bell"></i> <span style="font-weight: 600;">💰 实时提现记录</span>
+                </div>
+                <div class="records-scroll">
+                    <div class="records-list" id="recordsList"></div>
+                </div>
+            </div>
+            
+            <div class="invite-section">
+                <div class="invite-title">👥 邀请好友一起赚</div>
+                <div class="invite-desc">每邀请一位好友，双方各得 10 元！上不封顶</div>
+                <div class="invite-stats">
+                    <div class="invite-stat-item">
+                        <div class="invite-stat-value">10 元</div>
+                        <div class="invite-stat-label">邀请奖励</div>
+                    </div>
+                    <div class="invite-stat-item">
+                        <div class="invite-stat-value">5 元</div>
+                        <div class="invite-stat-label">好友任务提成</div>
+                    </div>
+                    <div class="invite-stat-item">
+                        <div class="invite-stat-value">日结</div>
+                        <div class="invite-stat-label">结算周期</div>
+                    </div>
+                </div>
+                <button class="invite-btn" onclick="inviteFriend()">
+                    <i class="fab fa-weixin"></i> 立即邀请好友
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="section-title">
+                <i class="fas fa-users"></i> <span>入群领赚钱任务</span>
+            </div>
+            <div class="steps">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>扫码加群</h3>
+                        <p>长按识别二维码，加入赚钱群</p>
+                    </div>
+                    <div class="step-reward">+5 元红包</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>领取新手任务</h3>
+                        <p>完成 3 个简单任务，立得 20 元</p>
+                    </div>
+                    <div class="step-reward">+20 元</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>每日接单赚钱</h3>
+                        <p>海量任务，日赚 200+，随时提现</p>
+                    </div>
+                    <div class="step-reward">日结</div>
+                </div>
+            </div>
+            
+            <div class="qr-section">
+                <h3>扫码添加 <span>领专属任务</span></h3>
+                <div class="qr-container" onclick="showBigQR()">
+                    <div class="qr-code">
+                        <img src="/jpg1" alt="微信二维码" style="width:100%; height:100%; border-radius:8px;">
+                    </div>
+                </div>
+                <p class="qr-note">
+                    <span class="highlight">长按识别二维码</span> 免费了解<br>
+                    添加即可领取 <span class="highlight">专属任务</span>，马上提现！
+                </p>
+                <button class="btn" onclick="openContactModal()">
+                    <i class="fab fa-weixin"></i> 点击复制微信号添加
+                </button>
+            </div>
+            
+            <div class="warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div><strong>重要提示：</strong> 本群为正规兼职赚钱群，所有任务真实有效。禁止广告和无关链接，违规者永久拉黑！</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 蓝海项目赚钱社 | 已为 8291 人发放佣金</p>
+            <p>每日更新任务 | 随时提现 | 诚信经营</p>
+        </div>
+    </div>
+    
+    <div class="fixed-bottom-btn">
+        <div class="contact-stats">
+            <i class="fas fa-user-clock"></i> <span>客服在线</span>
+        </div>
+        <button class="contact-btn" onclick="openContactModal()">
+            <i class="fab fa-weixin"></i> 联系客服加微
+        </button>
+        <div class="contact-stats">
+            <i class="fas fa-headset"></i> <span>响应快</span>
+        </div>
+    </div>
+    
+    <script>
+        function createCoins() {
+            const container = document.getElementById('coinAnimation');
+            for (let i = 0; i < 20; i++) {
+                const coin = document.createElement('i');
+                coin.className = 'fas fa-coins';
+                coin.style.left = Math.random() * 100 + '%';
+                coin.style.animationDuration = (5 + Math.random() * 10) + 's';
+                coin.style.animationDelay = Math.random() * 5 + 's';
+                coin.style.fontSize = (15 + Math.random() * 20) + 'px';
+                container.appendChild(coin);
+            }
+        }
+        
+        function generateRecords() {
+            const names = ['张**', '王**', '李**', '刘**', '陈**', '赵**', '周**', '吴**'];
+            const amounts = ['35.50', '68.00', '120.00', '45.80', '92.30', '156.00', '28.90', '203.50'];
+            const times = ['刚刚', '1 分钟前', '3 分钟前', '5 分钟前', '8 分钟前', '12 分钟前', '15 分钟前', '20 分钟前'];
+            let html = '';
+            for (let j = 0; j < 2; j++) {
+                for (let i = 0; i < names.length; i++) {
+                    const randomIndex = Math.floor(Math.random() * names.length);
+                    html += `<div class="record-item"><div class="record-avatar">${names[randomIndex].charAt(0)}</div><div class="record-info"><div class="record-name">${names[randomIndex]}</div><div class="record-time">${times[randomIndex]}</div></div><div class="record-amount">¥${amounts[randomIndex]}</div></div>`;
+                }
+            }
+            document.getElementById('recordsList').innerHTML = html;
+        }
+        
+        function openContactModal() {
+            document.getElementById('contactModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            document.getElementById('contactModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+        
+        function copyWechat() {
+            const wechatNumber = document.getElementById('wechatNumber').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = wechatNumber;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            alert('微信号复制成功！\n\n请打开微信搜索添加好友，备注"蓝海项目"');
+            const copyBtn = event.currentTarget;
+            const originalText = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> 已复制';
+            setTimeout(() => { copyBtn.innerHTML = originalText; }, 2000);
+        }
+        
+        function claimBonus() {
+            alert('🎉 恭喜获得新人红包 5 元！\n\n请点击底部"联系客服加微"进群领取！');
+        }
+        
+        function inviteFriend() {
+            alert('👥 邀请好友步骤：\n\n1. 点击底部"联系客服加微"\n2. 获取专属邀请链接\n3. 分享给好友\n4. 好友完成新手任务，双方各得 10 元！');
+        }
+        
+        function showBigQR() {
+            alert('📱 请截图保存二维码，然后打开微信扫码添加！\n\n如扫码失败，请点击底部"联系客服加微"按钮。');
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target === modal) { closeModal(); }
+        }
+        
+        window.onload = function() {
+            createCoins();
+            generateRecords();
+            setInterval(() => { generateRecords(); }, 30000);
+        };
+    </script>
+</body>
+</html>
